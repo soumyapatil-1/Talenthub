@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TalentHub</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>TalentHub</h1><span id="who"></span><button id="logout" hidden>Logout</button></header>
+<p id="msg" role="status"></p>
+<main>
+<section id="auth" class="card">
+  <div class="tabs"><button id="tabLogin" class="on">Login</button><button id="tabReg">Register</button></div>
+  <form id="loginForm">
+    <label>Email <input name="email" type="email" required autocomplete="username"></label>
+    <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+    <button>Login</button>
+    <p class="hint">Demo: rahul@college.edu · hr@abc.com · coordinator@college.edu — password Pass@1234 (after <code>npm run seed</code>)</p>
+  </form>
+  <form id="regForm" hidden>
+    <label>Role <select name="role"><option value="student">Student</option><option value="company">Company</option></select></label>
+    <label>Name <input name="name" required maxlength="100"></label>
+    <label>Email <input name="email" type="email" required></label>
+    <label>Password (min 8) <input name="password" type="password" minlength="8" maxlength="72" required autocomplete="new-password"></label>
+    <div id="studentFields"><label>Branch <input name="branch" maxlength="20" placeholder="CSE"></label>
+      <label>CGPA <input name="cgpa" type="number" step="0.01" min="0" max="10"></label>
+      <label>Active backlogs <input name="backlogs" type="number" min="0" max="50" value="0"></label></div>
+    <button>Create account</button>
+  </form>
+</section>
+<section id="app" hidden><div id="main"></div></section>
+</main>
+<script src="app.js"></script>
+</body></html>
